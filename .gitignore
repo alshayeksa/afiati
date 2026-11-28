@@ -58,3 +58,6 @@ native/ios/build/
 native/ios/Payload/
 native/ios/*.ipa
 native/ios/build-*.log
+
+# Signed release files for the stores (built locally, not kept in git)
+store/upload/

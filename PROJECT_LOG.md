@@ -501,3 +501,16 @@ Manual entry is currently faster and more reliable for the target flow.
 ### Verification
 - The workflow run 46118430979 captured all 12 screens (no real data).
 - Field limits: all within.
+
+## 2026-11-28 - Google Play images and the signed Android bundle
+
+### Change
+- `store/render_frames.py` now also makes the Google Play set from the Android emulator screenshots (`python store/render_frames.py site/shots play`): 6 phone screenshots per language (1080x2100), the feature graphic (1024x500) and the 512 icon, in `store/screenshots/play`.
+- Android upload key created (`native/android/afiati-upload.jks` with `keystore.properties`, both outside git) and the first signed bundle built: version 2.0, build 20, copied to `store/upload/` (outside git).
+- Top bar on Android: the name pill now shrinks on narrow screens. Before, at a width of 320dp (small phones, or a large display size setting) the Settings button was pushed off the screen and could not be tapped.
+
+### Verification
+- The release build (minified with R8, signed) was installed on an emulator against production: sign-up, home, the family invite code and account deletion all worked, with no crash. The test account was deleted through the app.
+- Bundle signature verified; it contains only the production addresses. Unit tests passed.
+- iOS was checked for the same top bar problem: the name already truncates there, so no change.
+

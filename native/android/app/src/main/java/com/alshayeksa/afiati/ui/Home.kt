@@ -257,10 +257,10 @@ fun BigTitle(title: String, subtitle: String? = null) {
 @Composable
 private fun TopBar(onProfile: () -> Unit, onNotifications: () -> Unit, onAbout: () -> Unit, onSettings: () -> Unit) {
     val patient = AppModel.patient
-    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        // اسم المستخدم: يفتح ملفه
+    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        // اسم المستخدم: يفتح ملفه. يضيق هو على الشاشات الصغيرة حتى تبقى الأزرار كلها ظاهرة
         Row(
-            Modifier.glass(CircleShape).clickable(role = Role.Button, onClickLabel = tr("ملفي", "My profile"), onClick = onProfile)
+            Modifier.weight(1f, fill = false).padding(end = 8.dp).glass(CircleShape).clickable(role = Role.Button, onClickLabel = tr("ملفي", "My profile"), onClick = onProfile)
                 .padding(start = 5.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -269,7 +269,6 @@ private fun TopBar(onProfile: () -> Unit, onNotifications: () -> Unit, onAbout: 
             Text(patient?.fullName.orEmpty(), style = tajawal(16, FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis,
                  modifier = Modifier.widthIn(max = 150.dp))
         }
-        Spacer(Modifier.weight(1f))
         Row(Modifier.glass(CircleShape).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Box {
                 Icon(

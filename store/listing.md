@@ -8,6 +8,15 @@ Links:
 - Marketing site: https://afiati.alshaye.ai/
 - Account deletion (Google Play): https://afiati.alshaye.ai/delete-account/
 
+Files to upload:
+- App Store screenshots (iPhone 6.9-inch, 1320x2868): `store/screenshots/ar/` and `store/screenshots/en/`. The build is already in TestFlight.
+- Google Play phone screenshots (1080x2100): `store/screenshots/play/ar/` and `store/screenshots/play/en/`.
+- Google Play feature graphic (1024x500): `store/screenshots/play/feature-ar.png` and `feature-en.png`.
+- Google Play icon (512x512): `store/screenshots/play/icon-512.png`.
+- Google Play app bundle: `store/upload/Afiati-2.0-build20.aab` (not in git). Rebuild with a higher number for every later upload:
+  `AFIATI_BUILD_NUMBER=21 ./gradlew bundleRelease` in `native/android`.
+  It is signed with the upload key `native/android/afiati-upload.jks`, whose password is in `native/android/keystore.properties`. Both are outside git, so keep a backup copy of the two files.
+
 ---
 
 ## Arabic (primary language)
