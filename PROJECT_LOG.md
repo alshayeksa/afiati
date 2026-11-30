@@ -514,3 +514,16 @@ Manual entry is currently faster and more reliable for the target flow.
 - Bundle signature verified; it contains only the production addresses. Unit tests passed.
 - iOS was checked for the same top bar problem: the name already truncates there, so no change.
 
+## 2026-11-30 - App Store text and screenshots sent to App Store Connect
+
+### Change
+- `.github/workflows/app-store-listing.yml` (manual) runs `store/asc_upload.py` with the App Store Connect API key:
+  - `inspect` prints what is there and changes nothing.
+  - `upload` writes the subtitle, description, keywords, promotional text, links, copyright, categories and review notes from `store/listing.md`, and replaces the 6.9-inch iPhone screenshots from `store/screenshots/{ar,en}`.
+  - It never submits for review, and leaves the build, price, age rating, App Privacy and an existing app name alone.
+
+### Verification
+- Run 46351880582 uploaded Arabic and English. Read back from App Store Connect: version 2.0 in "Prepare for Submission", 6 screenshots per language, descriptions and keywords present.
+- The app name in App Store Connect is «عافيتي - أدويتي» (set by the owner); the English name was created as "Afiati".
+- Left for the owner in App Store Connect: choose the build, App Privacy answers, age rating, price, review contact details, then submit.
+
