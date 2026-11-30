@@ -227,9 +227,6 @@ def select_build(number: str):
     b = build["attributes"]
     print(f"build {b['version']}: {b['processingState']}, expired={b['expired']}, uploaded {b['uploadedDate']}, usesNonExemptEncryption={b.get('usesNonExemptEncryption')}")
     print("build details:", {k: v for k, v in b.items() if k not in ("iconAssetToken",)})
-    bundles = call("GET", f"/builds/{build['id']}/buildBundles", ok=(200, 404)).get("data", [])
-    for bundle in bundles:
-        print("bundle:", {k: v for k, v in bundle["attributes"].items() if v not in (None, [], False)})
     if b["processingState"] != "VALID" or b["expired"]:
         raise SystemExit("FAILED: the build is not usable")
     print("version before:", version["attributes"])
