@@ -533,3 +533,9 @@ Manual entry is currently faster and more reliable for the target flow.
 - Read from App Store Connect: version 2.0 is in "Waiting for Review" with build 18 attached (submitted by the owner), so nothing was changed. The version shows the Arabic localization only.
 - `store/google-play.md`: every Google Play Console field for release 2.0 (build 20), in the order of the console sections. The upload itself is manual, as there is no Play API key.
 
+## 2026-11-30 - Google Play listing and first bundle uploaded
+
+- `store/play_upload.py` (service account key at `native/android/play-key.json`, outside git): `inspect`, `listing`, `bundle <file>`.
+- Uploaded and read back from Play Console: Arabic and English text, icon, feature graphic and 6 phone screenshots per language, contact email and website; bundle 20 as a draft release "2.0 (20)" on internal testing.
+- Nothing was rolled out. Left for the owner: the App content forms (see `store/google-play.md`), countries, and starting the release.
+
