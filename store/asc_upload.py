@@ -3,8 +3,9 @@
 Run by .github/workflows/app-store-listing.yml (the API key lives in GitHub secrets):
     python store/asc_upload.py inspect   # prints what is in App Store Connect now, changes nothing
     python store/asc_upload.py upload    # writes the text and replaces the 6.9-inch iPhone screenshots
+    python store/asc_upload.py build 18  # selects that TestFlight build for the version being prepared
 
-It never submits for review, never touches pricing, the build, the age rating or App Privacy,
+It never submits for review, never touches pricing, the age rating or App Privacy,
 and never renames an app name that already exists.
 """
 import hashlib
@@ -212,6 +213,31 @@ def upload():
     inspect()
 
 
+def select_build(number: str):
+    app, _, _, versions = state()
+    version = next((v for v in versions if v["attributes"].get("appStoreState") in EDITABLE), None)
+    if version is None:
+        raise SystemExit("FAILED: no editable version")
+    builds = call("GET", "/builds", params={"filter[app]": app["id"], "filter[version]": number, "include": "preReleaseVersion", "limit": 10})
+    marketing = {i["id"]: i["attributes"]["version"] for i in builds.get("included", []) if i["type"] == "preReleaseVersions"}
+    wanted = version["attributes"]["versionString"]
+    build = next((b for b in builds["data"] if marketing.get(b["relationships"]["preReleaseVersion"]["data"]["id"]) == wanted), None)
+    if build is None:
+        raise SystemExit(f"FAILED: build {number} of version {wanted} not found. Found: {[(b['attributes']['version'], marketing.get(b['relationships']['preReleaseVersion']['data']['id'])) for b in builds['data']]}")
+    b = build["attributes"]
+    print(f"build {b['version']}: {b['processingState']}, expired={b['expired']}, uploaded {b['uploadedDate']}, usesNonExemptEncryption={b.get('usesNonExemptEncryption')}")
+    if b["processingState"] != "VALID" or b["expired"]:
+        raise SystemExit("FAILED: the build is not usable")
+    call("PATCH", f"/appStoreVersions/{version['id']}/relationships/build", {"data": {"type": "builds", "id": build["id"]}})
+    chosen = call("GET", f"/appStoreVersions/{version['id']}/build")["data"]
+    print(f"version {wanted}: build {chosen['attributes']['version']} selected")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "inspect"
-    upload() if mode == "upload" else inspect()
+    if mode == "upload":
+        upload()
+    elif mode == "build":
+        select_build(sys.argv[2])
+    else:
+        inspect()

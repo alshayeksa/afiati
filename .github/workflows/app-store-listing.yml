@@ -1,6 +1,7 @@
 # يرسل نصوص وصور متجر Apple من store/listing.md و store/screenshots إلى App Store Connect.
-# يدوي فقط. «inspect» يعرض الموجود الآن دون أي تغيير، و«upload» يكتب النصوص ويستبدل صور الآيفون 6.9 إنش.
-# لا يرسل التطبيق للمراجعة، ولا يغيّر السعر ولا البناء ولا التقييم العمري ولا «خصوصية التطبيق».
+# يدوي فقط. «inspect» يعرض الموجود الآن دون أي تغيير، و«upload» يكتب النصوص ويستبدل صور الآيفون 6.9 إنش،
+# و«build» يختار بناء TestFlight المكتوب رقمه للإصدار الجاري تجهيزه.
+# لا يرسل التطبيق للمراجعة، ولا يغيّر السعر ولا التقييم العمري ولا «خصوصية التطبيق».
 # الأسرار: ASC_KEY_ID و ASC_ISSUER_ID و ASC_KEY_P8 (نفس مفتاح TestFlight)
 name: App Store listing
 
@@ -8,10 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "inspect = show only, upload = write text and screenshots"
+        description: "inspect = show only, upload = write text and screenshots, build = select the build below"
         type: choice
-        options: [inspect, upload]
+        options: [inspect, upload, build]
         default: inspect
+      build:
+        description: "Build number (for mode build)"
+        type: string
+        default: ""
 
 concurrency:
   group: app-store-listing
@@ -44,4 +49,4 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography requests
-          "$RUNNER_TEMP/venv/bin/python" store/asc_upload.py "${{ inputs.mode }}"
+          "$RUNNER_TEMP/venv/bin/python" store/asc_upload.py "${{ inputs.mode }}" "${{ inputs.build }}"
