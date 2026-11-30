@@ -95,7 +95,9 @@ def inspect():
         print(f"  info {l['locale']}: name={l.get('name')!r} subtitle={l.get('subtitle')!r} privacy={l.get('privacyPolicyUrl')!r}")
     for v in versions:
         va = v["attributes"]
-        print(f"version {va['versionString']}: {va.get('appStoreState')} copyright={va.get('copyright')!r}")
+        attached = SESSION.get(f"{API}/appStoreVersions/{v['id']}/build", timeout=60)
+        attached = (attached.json().get("data") or {}).get("attributes", {}).get("version") if attached.status_code == 200 else None
+        print(f"version {va['versionString']}: {va.get('appStoreState')} build={attached} copyright={va.get('copyright')!r}")
         for loc in call("GET", f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations", params={"limit": 50})["data"]:
             l = loc["attributes"]
             sets = call("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets", params={"include": "appScreenshots", "limit": 50})
@@ -229,7 +231,9 @@ def select_build(number: str):
     print("build details:", {k: v for k, v in b.items() if k not in ("iconAssetToken",)})
     if b["processingState"] != "VALID" or b["expired"]:
         raise SystemExit("FAILED: the build is not usable")
-    print("version before:", version["attributes"])
+    if version["attributes"].get("appStoreState") == "WAITING_FOR_REVIEW":
+        attached = call("GET", f"/appStoreVersions/{version['id']}/build").get("data")
+        raise SystemExit(f"STOPPED: version {wanted} is already waiting for review with build {attached['attributes']['version'] if attached else 'none'}. Remove it from review first to change the build.")
     call("PATCH", f"/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions", "id": version["id"],
          "relationships": {"build": {"data": {"type": "builds", "id": build["id"]}}}}})
     chosen = call("GET", f"/appStoreVersions/{version['id']}/build")["data"]
