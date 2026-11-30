@@ -157,9 +157,10 @@ def upload():
         "secondaryCategory": {"data": {"type": "appCategories", "id": "HEALTH_AND_FITNESS"}}}}})
     print("categories: Medical, Health & Fitness")
 
-    version_locs = call("GET", f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations", params={"limit": 50})["data"]
     for locale, (_, folder) in LOCALES.items():
         f, urls = fields[locale], URLS[locale]
+        # read both lists again for each language: adding a language on one side creates it on the other
+        info_locs = call("GET", f"/appInfos/{info['id']}/appInfoLocalizations", params={"limit": 50})["data"]
 
         # name (only when the language is new), subtitle and privacy link
         existing = next((l for l in info_locs if l["attributes"]["locale"] == locale), None)
@@ -173,6 +174,7 @@ def upload():
         # description, keywords, promotional text, links
         text = {"description": f["description"], "keywords": f["keywords"], "promotionalText": f["promo"],
                 "supportUrl": urls["support"], "marketingUrl": urls["marketing"]}
+        version_locs = call("GET", f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations", params={"limit": 50})["data"]
         loc = next((l for l in version_locs if l["attributes"]["locale"] == locale), None)
         if loc:
             call("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": text}})
