@@ -527,3 +527,9 @@ Manual entry is currently faster and more reliable for the target flow.
 - The app name in App Store Connect is «عافيتي - أدويتي» (set by the owner); the English name was created as "Afiati".
 - Left for the owner in App Store Connect: choose the build, App Privacy answers, age rating, price, review contact details, then submit.
 
+## 2026-11-30 - App Store review status, Google Play upload sheet
+
+- `store/asc_upload.py build <number>` selects a TestFlight build for the version being prepared (workflow input `mode: build`). `inspect` now shows the attached build.
+- Read from App Store Connect: version 2.0 is in "Waiting for Review" with build 18 attached (submitted by the owner), so nothing was changed. The version shows the Arabic localization only.
+- `store/google-play.md`: every Google Play Console field for release 2.0 (build 20), in the order of the console sections. The upload itself is manual, as there is no Play API key.
+
