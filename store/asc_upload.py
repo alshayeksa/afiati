@@ -232,7 +232,9 @@ def select_build(number: str):
         print("bundle:", {k: v for k, v in bundle["attributes"].items() if v not in (None, [], False)})
     if b["processingState"] != "VALID" or b["expired"]:
         raise SystemExit("FAILED: the build is not usable")
-    call("PATCH", f"/appStoreVersions/{version['id']}/relationships/build", {"data": {"type": "builds", "id": build["id"]}})
+    print("version before:", version["attributes"])
+    call("PATCH", f"/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions", "id": version["id"],
+         "relationships": {"build": {"data": {"type": "builds", "id": build["id"]}}}}})
     chosen = call("GET", f"/appStoreVersions/{version['id']}/build")["data"]
     print(f"version {wanted}: build {chosen['attributes']['version']} selected")
 
