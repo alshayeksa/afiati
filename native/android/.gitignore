@@ -10,3 +10,4 @@ keystore.properties
 google-services.json
 .idea/
 *.iml
+play-key.json
