@@ -226,6 +226,10 @@ def select_build(number: str):
         raise SystemExit(f"FAILED: build {number} of version {wanted} not found. Found: {[(b['attributes']['version'], marketing.get(b['relationships']['preReleaseVersion']['data']['id'])) for b in builds['data']]}")
     b = build["attributes"]
     print(f"build {b['version']}: {b['processingState']}, expired={b['expired']}, uploaded {b['uploadedDate']}, usesNonExemptEncryption={b.get('usesNonExemptEncryption')}")
+    print("build details:", {k: v for k, v in b.items() if k not in ("iconAssetToken",)})
+    bundles = call("GET", f"/builds/{build['id']}/buildBundles", ok=(200, 404)).get("data", [])
+    for bundle in bundles:
+        print("bundle:", {k: v for k, v in bundle["attributes"].items() if v not in (None, [], False)})
     if b["processingState"] != "VALID" or b["expired"]:
         raise SystemExit("FAILED: the build is not usable")
     call("PATCH", f"/appStoreVersions/{version['id']}/relationships/build", {"data": {"type": "builds", "id": build["id"]}})
