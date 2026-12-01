@@ -458,17 +458,26 @@ struct ToastView: View {
     }
 }
 
+/// حوار التأكيد فوق النافذة السفلية. النافذة تغطي الشاشة الرئيسية، فالحوار المرسوم هناك لا يظهر من تحتها.
+private struct SheetDialogHost: View {
+    @ObservedObject private var model = AppModel.shared
+
+    var body: some View {
+        if let dialog = model.dialog { dialog.view }
+    }
+}
+
 extension View {
     /// نافذة سفلية بخلفية التطبيق، بكامل الطول
     func afiatiSheet<Item: Identifiable, Content: View>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
         sheet(item: item) { value in
-            content(value).presentationDetents([.large]).presentationDragIndicator(.hidden).environmentObject(AppModel.shared)
+            content(value).overlay { SheetDialogHost() }.presentationDetents([.large]).presentationDragIndicator(.hidden).environmentObject(AppModel.shared)
         }
     }
 
     func afiatiSheet<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
         sheet(isPresented: isPresented) {
-            content().presentationDetents([.large]).presentationDragIndicator(.hidden).environmentObject(AppModel.shared)
+            content().overlay { SheetDialogHost() }.presentationDetents([.large]).presentationDragIndicator(.hidden).environmentObject(AppModel.shared)
         }
     }
 }

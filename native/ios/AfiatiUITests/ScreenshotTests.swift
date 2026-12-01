@@ -26,6 +26,30 @@ final class ScreenshotTests: XCTestCase {
     func testArabic() throws { try capture(lang: "ar", family: seed.ar) }
     func testEnglish() throws { try capture(lang: "en", family: seed.en) }
 
+    /// Runs last (alphabetical order), because it deletes one of the demo accounts.
+    /// Settings > Delete my account: the confirmation must appear above the Settings sheet, and the app must return to the welcome screen.
+    func testZDeleteAccount() throws {
+        let person = seed.en.son
+        let app = launch(as: person, lang: "en")
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 30), "Settings button missing")
+        settings.tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Delete my account")).firstMatch
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        XCTAssertTrue(row.isHittable, "delete row not reachable")
+        row.tap()
+        XCTAssertTrue(app.staticTexts["Delete your account for good?"].waitForExistence(timeout: 8), "confirmation not shown above Settings")
+        save("delete-confirm", "en")
+        let confirm = app.buttons["Delete for good"].firstMatch
+        XCTAssertTrue(confirm.isHittable, "confirm button not reachable")
+        confirm.tap()
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Let's start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 40), "welcome screen not shown after deletion")
+        XCTAssertTrue(start.isHittable, "welcome screen covered")
+        save("delete-done", "en")
+        XCTAssertThrowsError(try api("GET", "/v1/me", token: person.token), "the account still exists on the server")
+    }
+
     // MARK: - Scenes
 
     private func capture(lang: String, family: Family) throws {

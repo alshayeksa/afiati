@@ -6,6 +6,11 @@ name: iOS App Store screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Run one test only (for example testZDeleteAccount). Empty = all"
+        type: string
+        default: ""
 
 jobs:
   screenshots:
@@ -60,7 +65,9 @@ jobs:
         run: |
           set -o pipefail
           export TEST_RUNNER_SEED_JSON="$(cat ../../seed.json)"
-          xcodebuild test -project Afiati.xcodeproj -scheme AfiatiScreenshots \
+          only=""
+          if [ -n "${{ inputs.only }}" ]; then only="-only-testing:AfiatiUITests/ScreenshotTests/${{ inputs.only }}"; fi
+          xcodebuild test -project Afiati.xcodeproj -scheme AfiatiScreenshots $only \
             -destination "id=${{ steps.sim.outputs.udid }}" -configuration Debug \
             -resultBundlePath build/screens.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee screens.log | xcbeautify --quiet
 

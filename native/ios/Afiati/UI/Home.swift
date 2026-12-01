@@ -116,7 +116,8 @@ struct HomeView: View {
                 HelpScreen(onClose: { hide { showHelp = false } })
             }
             ToastView().padding(.bottom, 92).zIndex(40)
-            if let dialog = model.dialog {
+            // والنافذة السفلية مفتوحة يُرسم الحوار فوقها هي (SheetDialogHost)
+            if let dialog = model.dialog, sheet == nil {
                 dialog.view.zIndex(60)
             }
         }
