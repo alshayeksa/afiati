@@ -4,8 +4,9 @@ Needs the service account key at native/android/play-key.json (outside git) and:
     python store/play_upload.py inspect            # prints what is in Play Console now, changes nothing
     python store/play_upload.py listing            # text, icon, feature graphic and phone screenshots (ar, en-US)
     python store/play_upload.py bundle <file.aab>  # uploads the bundle as a DRAFT release on the internal testing track
+    python store/play_upload.py production <code>  # prepares an uploaded bundle as a DRAFT release on production
 
-It never rolls a release out, never touches production, pricing, countries or the App content forms.
+It never rolls a release out (drafts only), and never touches pricing, countries or the App content forms.
 """
 import json
 import re
@@ -115,10 +116,21 @@ def upload_bundle(path: Path):
     print(f"bundle {code} saved as a draft release on internal testing")
 
 
+def draft_production(code: str):
+    edit = new_edit()
+    notes = [{"language": language, "text": fields["notes"]} for language, fields in listing().items()]
+    call("PUT", f"{API}/edits/{edit}/tracks/production", json={"track": "production", "releases": [
+        {"name": f"2.0 ({code})", "versionCodes": [str(code)], "status": "draft", "releaseNotes": notes}]})
+    call("POST", f"{API}/edits/{edit}:commit")
+    print(f"bundle {code} saved as a draft release on production")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "inspect"
     if mode == "listing":
         upload_listing()
     elif mode == "bundle":
         upload_bundle(Path(sys.argv[2]))
+    elif mode == "production":
+        draft_production(sys.argv[2])
     inspect()
