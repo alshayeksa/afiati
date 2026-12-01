@@ -539,3 +539,17 @@ Manual entry is currently faster and more reliable for the target flow.
 - Uploaded and read back from Play Console: Arabic and English text, icon, feature graphic and 6 phone screenshots per language, contact email and website; bundle 20 as a draft release "2.0 (20)" on internal testing.
 - Nothing was rolled out. Left for the owner: the App content forms (see `store/google-play.md`), countries, and starting the release.
 
+## 2026-12-01 - iOS account deletion fixed (App Review asked for a recording)
+
+### Change
+- Account deletion did not work on iPhone (builds 18 and 22). Two faults:
+  - The confirmation dialog was drawn under the Settings sheet, so tapping the row showed nothing. Dialogs are now also drawn above any open sheet (`SheetDialogHost` in `Components.swift`).
+  - After the server deleted the account, the welcome screen did not appear (most likely the Settings sheet stayed above it). The sheet is now closed first, then the phone is wiped (`wipeAfterAccountDeletion`).
+- UI test `testZDeleteAccount` covers the whole path, ending with a check that the server no longer knows the account. `ios-screenshots.yml` takes an `only` input to run one test.
+- `store/play_upload.py production <code>` prepares a draft production release. Google answered "Precondition check failed": production is not open for this app yet.
+
+### Verification
+- Run 46738593728: the deletion test passed on the iPhone simulator; the final screenshot is the welcome screen.
+- Build 24 uploaded to TestFlight (run 46741040886). Not yet tried on a real iPhone.
+- App Review (guideline 2.1) asked for a screen recording and notes; the notes text was given to the owner.
+
