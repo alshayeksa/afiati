@@ -211,7 +211,16 @@ private struct DeleteAccountDialog: View {
                     Task {
                         let message = await model.deleteAccount()
                         working = false
-                        if let message = message { error = message } else { model.dismissDialog(); onDeleted() }
+                        if let message = message {
+                            error = message
+                        } else {
+                            // أغلق الحوار ونافذة الإعدادات أولًا، ثم امسح الجوال: مسحه يبدّل الشاشة الرئيسية بشاشة الترحيب
+                            let model = model
+                            model.dismissDialog()
+                            onDeleted()
+                            try? await Task.sleep(nanoseconds: 700_000_000)
+                            await model.wipeAfterAccountDeletion()
+                        }
                     }
                 },
                 onDismiss: { if !working { model.dismissDialog() } }

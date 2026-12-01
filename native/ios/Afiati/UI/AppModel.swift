@@ -295,6 +295,12 @@ final class AppModel: ObservableObject {
         } catch {
             return tr("تعذر حذف الحساب. حاول مرة أخرى.", "Couldn't delete the account. Try again.")
         }
+        return nil
+    }
+
+    /// بعد حذف الحساب من الخادم: يمسح الجوال ويعود لشاشة الترحيب.
+    /// يُستدعى بعد إغلاق نافذة الإعدادات، وإلا بقيت النافذة معلّقة فوق شاشة الترحيب.
+    func wipeAfterAccountDeletion() async {
         Database.shared.sync {
             for table in ["medication_logs_local", "medications_local", "outbox", "heart_rate_local", "vital_readings_local", "sync_state", "patients_local"] {
                 _ = try? Database.shared.run("DELETE FROM \(table)")
@@ -308,7 +314,6 @@ final class AppModel: ObservableObject {
         emergencyName = ""
         emergencyPhone = ""
         reload()
-        return nil
     }
 
     func stopMedication(_ medication: Medication) {

@@ -44,9 +44,10 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(confirm.isHittable, "confirm button not reachable")
         confirm.tap()
         let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Let's start")).firstMatch
-        XCTAssertTrue(start.waitForExistence(timeout: 40), "welcome screen not shown after deletion")
-        XCTAssertTrue(start.isHittable, "welcome screen covered")
+        let shown = start.waitForExistence(timeout: 40)
         save("delete-done", "en")
+        XCTAssertTrue(shown, "welcome screen not shown after deletion")
+        XCTAssertTrue(start.isHittable, "welcome screen covered")
         XCTAssertThrowsError(try api("GET", "/v1/me", token: person.token), "the account still exists on the server")
     }
 
