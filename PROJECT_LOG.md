@@ -568,4 +568,5 @@ Manual entry is currently faster and more reliable for the target flow.
 - Local server: register with an empty phone and with no phone field, add then clear the phone, help request without a phone. A phone longer than 20 characters and an empty name are still refused.
 - Run 48443977667: the name-only sign-up test passed on the iPhone simulator. iOS and Android builds passed (commit 63bb1fb).
 - Worker deployed (version 8892783e). On production: a name-only account was registered, read back with an empty phone and no gender, then deleted.
-- Build 26 uploaded to TestFlight (run 48445699939). Not yet tried on a real iPhone, and not yet attached to the App Store version.
+- Build 26 uploaded to TestFlight (run 48445699939). Not yet tried on a real iPhone.
+- Build 26 attached to version 2.0 (run 48449184480); text, screenshots and review notes uploaded again (run 48449282392). Read back: version 2.0 in "Prepare for Submission" with build 26. Resubmitting is left for the owner.
