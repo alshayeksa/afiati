@@ -553,3 +553,19 @@ Manual entry is currently faster and more reliable for the target flow.
 - Build 24 uploaded to TestFlight (run 46741040886). Not yet tried on a real iPhone.
 - App Review (guideline 2.1) asked for a screen recording and notes; the notes text was given to the owner.
 
+
+## 2026-12-10 - Phone number and gender are optional (App Review 5.1.1(v))
+
+### Change
+- App Review rejected the build because sign-up required a phone number and gender. Only the name is required now, on iPhone and Android.
+  - Onboarding and "My profile": both fields are labelled "(optional)". A phone number is checked only when one is typed. Tapping the chosen gender again clears it.
+  - Without a phone number the family sees no Call button on a help request. Without a gender, messages use the masculine form, as before.
+- Server: `phoneText` in `worker/src/http.ts` stores a missing or empty phone as `''` (register and `PUT /v1/me`). No migration.
+- Privacy and account deletion pages (`site/build.mjs`), App Review notes, App Privacy and Data safety tables (`store/listing.md`, `store/google-play.md`) say phone and gender are optional.
+- UI test `testZZSignUpNameOnly`: sign-up with a name only, then the profile must reach the server.
+
+### Verification
+- Local server: register with an empty phone and with no phone field, add then clear the phone, help request without a phone. A phone longer than 20 characters and an empty name are still refused.
+- Run 48443977667: the name-only sign-up test passed on the iPhone simulator. iOS and Android builds passed (commit 63bb1fb).
+- Worker deployed (version 8892783e). On production: a name-only account was registered, read back with an empty phone and no gender, then deleted.
+- Build 26 uploaded to TestFlight (run 48445699939). Not yet tried on a real iPhone, and not yet attached to the App Store version.
