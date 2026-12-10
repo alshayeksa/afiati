@@ -137,7 +137,7 @@ The first release of Afiati: medicine reminders, family follow-up and a help but
 - **Price:** free. No in-app purchases.
 - **Copyright:** © 2026 Shaye Alshaye
 - **App Review notes** (paste into "Notes"):
-  - No login is needed: open the app, tap «لنبدأ / Let's start», type any name and number, then «ابدأ استخدام عافيتي».
+  - No login is needed: open the app, tap «لنبدأ / Let's start», type any name, then «ابدأ استخدام عافيتي». Only the name is required: phone number, gender and email are optional and can be left empty.
   - To see family features, install on a second device. On the first device: Family > Invite a family member, which shows a 6-digit code. On the second device: Family > I follow > Follow a relative by code. Approve on the first device.
   - The pulse measurement uses the back camera and flash on the device only. It is labelled as an estimate, not a diagnosis.
   - The help button alerts approved relatives only. It does not call emergency services by itself; the 997 button opens the phone dialer.
@@ -151,7 +151,7 @@ Data collected, all **linked to the user** and **not used for tracking**:
 
 | Type | Data | Purpose |
 |---|---|---|
-| Contact Info | Name, Phone Number, Email Address (optional) | App Functionality |
+| Contact Info | Name, Phone Number (optional), Email Address (optional) | App Functionality |
 | Health & Fitness | Health (medicines and dose history) | App Functionality |
 | Location | Precise Location (only with a help request) | App Functionality |
 | Identifiers | Device ID (random app identifier) | App Functionality |
@@ -169,7 +169,8 @@ Collected: yes. Shared with third parties: no. Encrypted in transit: yes. Users 
 
 | Category | Data type | Collected | Purpose | Optional |
 |---|---|---|---|---|
-| Personal info | Name, Phone number | Yes | App functionality, Account management | Required |
+| Personal info | Name | Yes | App functionality, Account management | Required |
+| Personal info | Phone number | Yes | App functionality | Optional |
 | Personal info | Email address | Yes | App functionality | Optional |
 | Health and fitness | Health info (medicines, doses) | Yes | App functionality | Required |
 | Location | Precise location | Yes | App functionality (help requests) | Optional |
@@ -179,4 +180,4 @@ Collected: yes. Shared with third parties: no. Encrypted in transit: yes. Users 
 
 Pulse, vital signs and photos: not collected (they stay on the device).
 
-Health apps declaration on Google Play: choose "Medication and treatment management" and "Emergency" features. The app does not provide medical diagnosis.
+The app reminds users about medication times they enter. It does not diagnose conditions, prescribe treatment or recommend dosages. For the Google Play health declaration, select "Medication and treatment management": Google's definition explicitly includes medication reminders (https://support.google.com/googleplay/android-developer/answer/14738291). Do not select "Emergency and first aid": the help button only sends a request to approved family members and provides no first-aid instructions or emergency service.

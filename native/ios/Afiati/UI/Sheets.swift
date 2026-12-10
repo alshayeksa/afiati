@@ -1,23 +1,23 @@
 import SwiftUI
 import CoreLocation
 
-/// رجل أو امرأة: تُكتب به رسائل المساعدة لعائلتك (يحتاج / تحتاج)
+/// رجل أو امرأة، اختياري: تُكتب به رسائل المساعدة لعائلتك (يحتاج / تحتاج). الضغط على المختار يلغيه.
 struct GenderPicker: View {
     let gender: String?
-    let onChange: (String) -> Void
+    let onChange: (String?) -> Void
 
     var body: some View {
         HStack(spacing: 10) {
-            Chip(tr("رجل", "Man"), selected: gender == Gender.male) { onChange(Gender.male) }
-            Chip(tr("امرأة", "Woman"), selected: gender == Gender.female) { onChange(Gender.female) }
+            Chip(tr("رجل", "Man"), selected: gender == Gender.male) { onChange(gender == Gender.male ? nil : Gender.male) }
+            Chip(tr("امرأة", "Woman"), selected: gender == Gender.female) { onChange(gender == Gender.female ? nil : Gender.female) }
         }
     }
 }
 
-/// التحقق من بيانات الملف الشخصي. يعيد رسالة الخطأ أو nil.
+/// التحقق من بيانات الملف الشخصي. الاسم وحده مطلوب؛ الجوال والبريد اختياريان ويُفحصان إن كُتبا. يعيد رسالة الخطأ أو nil.
 func validateProfile(name: String, phone: String, email: String) -> String? {
     if name.trimmingCharacters(in: .whitespaces).count < 2 { return tr("اكتب اسمك كما تحب أن يراه أهلك.", "Type your name as you'd like your family to see it.") }
-    if phone.filter(\.isNumber).count < 9 { return tr("أدخل رقم جوال صحيحًا.", "Enter a valid mobile number.") }
+    if !phone.trimmingCharacters(in: .whitespaces).isEmpty && phone.filter(\.isNumber).count < 9 { return tr("رقم الجوال غير صحيح. صححه أو اتركه فارغًا.", "The mobile number isn't valid. Fix it or leave it empty.") }
     let trimmed = email.trimmingCharacters(in: .whitespaces)
     if !trimmed.isEmpty && trimmed.range(of: "^\\S+@\\S+\\.\\S+$", options: .regularExpression) == nil {
         return tr("البريد غير صحيح. صححه أو اتركه فارغًا.", "The email isn't valid. Fix it or leave it empty.")
@@ -50,9 +50,9 @@ struct ProfileSheet: View {
             VStack(spacing: 10) {
                 FieldLabel(tr("الاسم كما يراه أهلك", "Name as your family sees it"))
                 GlassField(text: Binding(get: { name }, set: { name = $0; error = nil }), placeholder: tr("الاسم", "Name"), capitalization: .words)
-                FieldLabel(tr("رقم الجوال", "Mobile number"))
+                FieldLabel(tr("رقم الجوال (اختياري)", "Mobile number (optional)"))
                 GlassField(text: Binding(get: { phone }, set: { phone = $0; error = nil }), placeholder: "05xxxxxxxx", keyboard: .phonePad, ltr: true)
-                FieldLabel(tr("أنا", "I am"))
+                FieldLabel(tr("أنا (اختياري)", "I am (optional)"))
                 GenderPicker(gender: gender) { gender = $0; error = nil }
                 FieldLabel(tr("البريد الإلكتروني (اختياري)", "Email (optional)"))
                 GlassField(text: Binding(get: { email }, set: { email = $0; error = nil }), placeholder: "name@example.com", keyboard: .emailAddress, ltr: true, capitalization: .never)

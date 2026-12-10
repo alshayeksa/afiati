@@ -74,16 +74,16 @@ import com.alshayeksa.afiati.sync.SyncStatus
 /** التحقق من بيانات الملف الشخصي. يعيد رسالة الخطأ أو null. */
 /** رجل أو امرأة: تُكتب به رسائل المساعدة لعائلتك (يحتاج / تحتاج) */
 @Composable
-fun GenderPicker(gender: String?, onChange: (String) -> Unit) {
+fun GenderPicker(gender: String?, onChange: (String?) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Chip(tr("رجل", "Man"), gender == Gender.MALE, Modifier.weight(1f)) { onChange(Gender.MALE) }
-        Chip(tr("امرأة", "Woman"), gender == Gender.FEMALE, Modifier.weight(1f)) { onChange(Gender.FEMALE) }
+        Chip(tr("رجل", "Man"), gender == Gender.MALE, Modifier.weight(1f)) { onChange(if (gender == Gender.MALE) null else Gender.MALE) }
+        Chip(tr("امرأة", "Woman"), gender == Gender.FEMALE, Modifier.weight(1f)) { onChange(if (gender == Gender.FEMALE) null else Gender.FEMALE) }
     }
 }
 
 fun validateProfile(name: String, phone: String, email: String): String? = when {
     name.trim().length < 2 -> tr("اكتب اسمك كما تحب أن يراه أهلك.", "Type your name as you'd like your family to see it.")
-    phone.count(Char::isDigit) < 9 -> tr("أدخل رقم جوال صحيحًا.", "Enter a valid mobile number.")
+    phone.isNotBlank() && phone.count(Char::isDigit) < 9 -> tr("رقم الجوال غير صحيح. صححه أو اتركه فارغًا.", "The mobile number isn't valid. Fix it or leave it empty.")
     email.isNotBlank() && !Regex("^\\S+@\\S+\\.\\S+$").matches(email.trim()) -> tr("البريد غير صحيح. صححه أو اتركه فارغًا.", "The email isn't valid. Fix it or leave it empty.")
     else -> null
 }
@@ -108,9 +108,9 @@ fun ProfileSheet(onDismiss: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             FieldLabel(tr("الاسم كما يراه أهلك", "Name as your family sees it"))
             GlassField(name, { name = it; error = null }, tr("الاسم", "Name"))
-            FieldLabel(tr("رقم الجوال", "Mobile number"))
+            FieldLabel(tr("رقم الجوال (اختياري)", "Mobile number (optional)"))
             GlassField(phone, { phone = it; error = null }, "05xxxxxxxx", keyboard = KeyboardOptions(keyboardType = KeyboardType.Phone), ltr = true)
-            FieldLabel(tr("أنا", "I am"))
+            FieldLabel(tr("أنا (اختياري)", "I am (optional)"))
             GenderPicker(gender) { gender = it; error = null }
             FieldLabel(tr("البريد الإلكتروني (اختياري)", "Email (optional)"))
             GlassField(email, { email = it; error = null }, "name@example.com", keyboard = KeyboardOptions(keyboardType = KeyboardType.Email), ltr = true)

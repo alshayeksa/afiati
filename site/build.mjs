@@ -148,7 +148,7 @@ const privacy = {
         "تحذف حسابك وكل بياناتك من داخل التطبيق متى شئت.",
       ]],
       ["ما تُدخله في التطبيق", [
-        "ملفك: الاسم ورقم الجوال والجنس (لتُكتب الرسائل بصيغة صحيحة)، والبريد الإلكتروني إن أضفته وهو اختياري.",
+        "ملفك: الاسم وهو المطلوب الوحيد. ورقم الجوال (ليتصل بك أهلك حين تطلب المساعدة)، والجنس (لتُكتب الرسائل بصيغة صحيحة)، والبريد الإلكتروني: كلها اختيارية، ولا نحفظها إلا إن أضفتها.",
         "أدويتك: الاسم والجرعة والمواعيد والتكرار والمخزون والملاحظات، وسجل الجرعات (أُخذت، أو فاتت).",
         "رقم للطوارئ إن أضفته: يبقى في جوالك فقط.",
         "قراءات النبض والعلامات الحيوية (الضغط والسكر والحرارة): تبقى في جوالك فقط ولا تُرفع إلى خادمنا.",
@@ -167,7 +167,7 @@ const privacy = {
         "لا يتابعك أحد إلا إذا أدخل رمز دعوة أرسلته أنت، ثم وافقت عليه.",
         "تختار لكل قريب واحدًا من ثلاثة: «كل شيء» (أسماء الأدوية والجرعات ومواعيدها)، أو «أخذت أم لا فقط» (دون أسماء الأدوية)، أو «تنبيهات التأخير فقط».",
         "إذا بقيت جرعة دون تسجيل ساعة بعد موعدها يصل تنبيه لمن يتابعك. وإذا قارب دواء على النفاد يصل تنبيه لمن يرى «كل شيء».",
-        "حين تضغط «أحتاج مساعدة» يصل التنبيه لكل من يتابعك أيًّا كان مستواه، ومعه اسمك ورقم جوالك والسبب إن كتبته، وموقعك إن سمحت به.",
+        "حين تضغط «أحتاج مساعدة» يصل التنبيه لكل من يتابعك أيًّا كان مستواه، ومعه اسمك، ورقم جوالك إن أضفته، والسبب إن كتبته، وموقعك إن سمحت به.",
         "يرى أقاربك اسمك فقط في قائمة العائلة، ولا يرون بريدك. وتستطيع إزالة أي قريب متى شئت.",
       ]],
       ["الموقع", [
@@ -228,7 +228,7 @@ const privacy = {
         "You can delete your account and all your data from inside the app at any time.",
       ]],
       ["What you enter in the app", [
-        "Your profile: name, phone number and gender (so messages are worded correctly), and your email address if you add it, which is optional.",
+        "Your profile: your name, which is the only required field. Your phone number (so your family can call you when you ask for help), gender (so messages are worded correctly) and email address are all optional, and stored only if you add them.",
         "Your medicines: name, dose, times, repeat, stock and notes, and your dose history (taken or missed).",
         "An emergency number, if you add one: it stays on your phone only.",
         "Pulse readings and vital signs (blood pressure, blood sugar, temperature): they stay on your phone only and are not uploaded to our server.",
@@ -247,7 +247,7 @@ const privacy = {
         "No one follows you unless they enter an invite code you sent them, and you then approve them.",
         "For each relative you choose one of three: “Everything” (medicine names, doses and times), “Taken or not only” (without medicine names), or “Missed-dose alerts only”.",
         "If a dose is still not marked an hour after its time, the people who follow you get an alert. If a medicine is running low, people who see “Everything” get an alert.",
-        "When you tap “I need help”, everyone who follows you is alerted whatever their level, with your name, phone number, your reason if you wrote one, and your location if you allowed it.",
+        "When you tap “I need help”, everyone who follows you is alerted whatever their level, with your name, your phone number if you added one, your reason if you wrote one, and your location if you allowed it.",
         "Relatives see only your name in the family list, never your email. You can remove any relative at any time.",
       ]],
       ["Location", [
@@ -437,7 +437,7 @@ const deletion = {
         "اضغط «حذف نهائيًا». يتم الحذف فورًا، ويعود التطبيق إلى البداية. يحتاج ذلك اتصالًا بالإنترنت.",
       ]],
       ["إذا لم يعد التطبيق عندك", [
-        `أرسل طلب الحذف إلى ${mail} من بريدك، واكتب فيه اسمك ورقم الجوال المسجّل في التطبيق.`,
+        `أرسل طلب الحذف إلى ${mail} من بريدك، واكتب فيه اسمك كما سجّلته في التطبيق، ورقم الجوال إن كنت أضفته.`,
         "لأن عافيتي لا يستخدم كلمة مرور، قد نطلب تأكيدًا إضافيًا أنك صاحب الحساب قبل الحذف. ننفّذ الطلب خلال 30 يومًا على الأكثر، ونؤكد لك بالبريد.",
       ]],
       ["ما الذي يُحذف", [
@@ -463,7 +463,7 @@ const deletion = {
         "Tap “Delete for good”. Deletion happens right away and the app returns to the start. An internet connection is needed.",
       ]],
       ["If you no longer have the app", [
-        `Email your deletion request to ${mail} from your own email address, with your name and the phone number registered in the app.`,
+        `Email your deletion request to ${mail} from your own email address, with your name as entered in the app, and the phone number if you added one.`,
         "Because Afiati uses no password, we may ask for extra confirmation that the account is yours before deleting it. We complete requests within 30 days at most and confirm by email.",
       ]],
       ["What is deleted", [

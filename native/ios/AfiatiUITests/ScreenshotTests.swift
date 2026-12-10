@@ -51,6 +51,40 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertThrowsError(try api("GET", "/v1/me", token: person.token), "the account still exists on the server")
     }
 
+    /// Runs after the deletion test, which leaves the welcome screen (a fresh simulator shows it too).
+    /// Sign-up with a name only: phone, gender and email are optional (App Review 5.1.1) and the server must accept the profile.
+    func testZZSignUpNameOnly() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-api.url", seed.base, "-language", "en", "-appearance.mode", "dark"]
+        app.launchEnvironment["TZ"] = "Asia/Riyadh"
+        app.launch()
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Let's start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 30), "welcome screen missing")
+        start.tap()
+        for label in ["mobile number (optional)", "I am (optional)", "Email (optional)"] {
+            let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+            XCTAssertTrue(text.waitForExistence(timeout: 10), "\(label) not marked optional")
+        }
+        let name = app.textFields.firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 10), "name field missing")
+        name.tap()
+        name.typeText("Name Only")
+        save("signup-name-only", "en")
+        let begin = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start using Afiati")).firstMatch
+        XCTAssertTrue(begin.waitForExistence(timeout: 5), "start button missing")
+        begin.tap()
+        allowNotifications()
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 30), "sign-up with a name only did not open the app")
+        save("signup-done", "en")
+        settings.tap()
+        // The profile reached the server: registration succeeded with an empty phone and no gender
+        let synced = app.staticTexts["Everything is synced"].firstMatch
+        for _ in 0..<8 where !synced.exists { app.swipeUp() }
+        XCTAssertTrue(synced.waitForExistence(timeout: 30), "the server did not accept a profile without phone and gender")
+        save("signup-synced", "en")
+    }
+
     // MARK: - Scenes
 
     private func capture(lang: String, family: Family) throws {

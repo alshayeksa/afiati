@@ -81,15 +81,15 @@ fun OnboardingScreen() {
                 Column(Modifier.padding(horizontal = 16.dp).padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     FieldLabel(tr("اسمك كما يراه أهلك", "Your name as your family sees it"))
                     GlassField(name, { name = it; error = null }, tr("الاسم", "Name"), style = tajawal(21), keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Words))
-                    FieldLabel(tr("رقم جوالك", "Your mobile number"))
+                    FieldLabel(tr("رقم جوالك (اختياري)", "Your mobile number (optional)"))
                     GlassField(phone, { phone = it; error = null }, "05xxxxxxxx", style = tajawal(21), keyboard = KeyboardOptions(keyboardType = KeyboardType.Phone), ltr = true)
-                    FieldLabel(tr("أنا", "I am"))
+                    FieldLabel(tr("أنا (اختياري)", "I am (optional)"))
                     GenderPicker(gender) { gender = it; error = null }
                     FieldLabel(tr("البريد الإلكتروني (اختياري)", "Email (optional)"))
                     GlassField(email, { email = it; error = null }, "name@example.com", keyboard = KeyboardOptions(keyboardType = KeyboardType.Email), ltr = true)
                     error?.let { Text(it, style = tajawal(17, FontWeight.Medium, Brand.danger)) }
                     Text(
-                        tr("يظهر اسمك لمن توافق عليه من عائلتك فقط، ويصلهم رقمك وموقعك فقط حين تطلب المساعدة.", "Only the family members you approve see your name; they get your number and location only when you ask for help."),
+                        tr("الاسم وحده مطلوب. إن أضفت رقمك اتصل بك أهلك حين تطلب المساعدة، وإن اخترت «رجل» أو «امرأة» كُتبت رسائلهم بصيغة صحيحة. يظهر اسمك لمن توافق عليه من عائلتك فقط.", "Only your name is required. If you add your number, your family can call you when you ask for help; choosing Man or Woman words their messages correctly. Only the family members you approve see your name."),
                         style = tajawal(15, color = Brand.secondaryText), modifier = Modifier.padding(horizontal = 4.dp),
                     )
                 }
@@ -100,7 +100,7 @@ fun OnboardingScreen() {
                 PrimaryButton(tr("لنبدأ", "Let's start"), icon = Icons.AutoMirrored.Filled.ArrowForward) { page = 1 }
             } else {
                 PrimaryButton(if (saving) tr("جارٍ الحفظ…", "Saving…") else tr("ابدأ استخدام عافيتي", "Start using Afiati"), icon = Icons.Filled.Check, enabled = !saving) {
-                    error = validateProfile(name, phone, email) ?: if (gender == null) tr("اختر: رجل أو امرأة.", "Choose: man or woman.") else null
+                    error = validateProfile(name, phone, email)
                     if (error == null) {
                         saving = true
                         AppModel.createPatient(name, phone, email.ifBlank { null }, gender)

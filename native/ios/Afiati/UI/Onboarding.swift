@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// أول فتح: ترحيب قصير، ثم الاسم والجوال. بلا كلمة مرور ولا حساب.
+/// أول فتح: ترحيب قصير، ثم الاسم. الجوال والجنس والبريد اختيارية. بلا كلمة مرور.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @State private var page = 0
@@ -39,15 +39,15 @@ struct OnboardingView: View {
                         VStack(spacing: 10) {
                             FieldLabel(tr("اسمك كما يراه أهلك", "Your name as your family sees it"))
                             GlassField(text: Binding(get: { name }, set: { name = $0; error = nil }), placeholder: tr("الاسم", "Name"), size: 21, capitalization: .words)
-                            FieldLabel(tr("رقم جوالك", "Your mobile number"))
+                            FieldLabel(tr("رقم جوالك (اختياري)", "Your mobile number (optional)"))
                             GlassField(text: Binding(get: { phone }, set: { phone = $0; error = nil }), placeholder: "05xxxxxxxx", size: 21, keyboard: .phonePad, ltr: true)
-                            FieldLabel(tr("أنا", "I am"))
+                            FieldLabel(tr("أنا (اختياري)", "I am (optional)"))
                             GenderPicker(gender: gender) { gender = $0; error = nil }
                             FieldLabel(tr("البريد الإلكتروني (اختياري)", "Email (optional)"))
                             GlassField(text: Binding(get: { email }, set: { email = $0; error = nil }), placeholder: "name@example.com", keyboard: .emailAddress, ltr: true, capitalization: .never)
                             if let error = error { Text(error).style(17, .medium, Brand.danger).frame(maxWidth: .infinity, alignment: .leading) }
-                            Text(tr("يظهر اسمك لمن توافق عليه من عائلتك فقط، ويصلهم رقمك وموقعك فقط حين تطلب المساعدة.",
-                                    "Only the family members you approve see your name; they get your number and location only when you ask for help."))
+                            Text(tr("الاسم وحده مطلوب. إن أضفت رقمك اتصل بك أهلك حين تطلب المساعدة، وإن اخترت «رجل» أو «امرأة» كُتبت رسائلهم بصيغة صحيحة. يظهر اسمك لمن توافق عليه من عائلتك فقط.",
+                                    "Only your name is required. If you add your number, your family can call you when you ask for help; choosing Man or Woman words their messages correctly. Only the family members you approve see your name."))
                                 .style(15, .regular, Brand.secondaryText)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, 4)
@@ -66,7 +66,7 @@ struct OnboardingView: View {
                 } else {
                     HStack(spacing: 10) {
                         PrimaryButton(saving ? tr("جارٍ الحفظ…", "Saving…") : tr("ابدأ استخدام عافيتي", "Start using Afiati"), icon: "checkmark", enabled: !saving) {
-                            error = validateProfile(name: name, phone: phone, email: email) ?? (gender == nil ? tr("اختر: رجل أو امرأة.", "Choose: man or woman.") : nil)
+                            error = validateProfile(name: name, phone: phone, email: email)
                             if error == nil {
                                 saving = true
                                 model.createPatient(name: name, phone: phone, email: email.trimmingCharacters(in: .whitespaces).isEmpty ? nil : email, gender: gender)

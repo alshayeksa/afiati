@@ -105,14 +105,16 @@ The first release of Afiati: medicine reminders, family follow-up and a help but
 
 - Does your app collect or share any of the required user data types? **Yes**
 - Is all of the user data encrypted in transit? **Yes**
-- Account creation: التطبيق ينشئ حسابًا بلا كلمة مرور (اسم ورقم جوال).
+- Account creation: التطبيق ينشئ حسابًا بلا كلمة مرور (الاسم فقط؛ رقم الجوال اختياري).
 - Delete account URL: `https://afiati.alshaye.ai/delete-account/`
 - هل يمكن حذف البيانات دون حذف الحساب؟ **No**
 - لكل نوع بيانات: **Collected**، غير **Shared**، غير مؤقت (not processed ephemerally)، والغرض كما في الجدول.
 
 ### Health apps
 
-- الميزات: **Medication and treatment management**، و **Emergency and first aid** (اختر الأقرب تسمية إن اختلفت القائمة).
+- وصف الوظيفة: تذكير بمواعيد الأدوية التي يدخلها المستخدم؛ لا يقدم التطبيق تشخيصاً أو وصف علاج أو توصيات بالجرعات.
+- إقرار Google Play: **Medication and treatment management**، لأن تعريف Google لهذه الفئة يشمل تذكيرات الأدوية صراحةً: https://support.google.com/googleplay/android-developer/answer/14738291
+- لا تختَر **Emergency and first aid**: زر المساعدة يرسل طلب مساعدة عائلية فقط، ولا يقدم إرشادات إسعاف أو خدمة طوارئ.
 - ليس جهازًا طبيًا ولا يقدّم تشخيصًا. قياس النبض تقديري، والتنبيه مكتوب في آخر الوصف.
 
 ### الأذونات (إن سأل الموقع عنها)

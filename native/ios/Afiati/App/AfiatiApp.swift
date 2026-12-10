@@ -97,7 +97,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 }
             case Reminders.callAction:
                 model.pendingOpen = .help
-                if let phone = string("phone") { Links.dial(phone) }
+                if let phone = string("phone"), !phone.isEmpty { Links.dial(phone) }
             case Reminders.mapAction:
                 model.pendingOpen = .help
                 if let url = string("map_url"), url.hasPrefix("https://www.google.com/maps/") { Links.open(url) }

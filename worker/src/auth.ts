@@ -5,7 +5,7 @@
 // SHA-256 of the secret is stored. Every later request sends:
 //   Authorization: Bearer <deviceId>.<secret>
 import { parseGender } from './arabic';
-import { HttpError, nowIso, optionalText, readJson, requireText, requireUuid } from './http';
+import { HttpError, nowIso, optionalText, phoneText, readJson, requireText, requireUuid } from './http';
 import { enforceRateLimit } from './rateLimit';
 
 /** New accounts per network per hour. Generous because mobile carriers put many phones behind one address. */
@@ -19,7 +19,7 @@ export async function register(request: Request, env: Env) {
   const body = await readJson(request);
   const profileId = requireUuid(body.profile_id, 'profile_id');
   const fullName = requireText(body.full_name, 'full_name', 100);
-  const phone = requireText(body.phone, 'phone', 20);
+  const phone = phoneText(body.phone);
   const email = optionalText(body.email, 'email', 200);
   const platform = typeof body.platform === 'string' && PLATFORMS.has(body.platform) ? body.platform : null;
 

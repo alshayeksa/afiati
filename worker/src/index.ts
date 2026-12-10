@@ -15,7 +15,7 @@ import {
   remindPatient,
   respondToRequest,
 } from './family';
-import { HttpError, errorResponse, json, nowIso, optionalText, readJson, requireText, requireUuid } from './http';
+import { HttpError, errorResponse, json, nowIso, optionalText, phoneText, readJson, requireText, requireUuid } from './http';
 import { pull, push } from './sync';
 import { partnerRoute, retryDispatches } from './partners';
 import { pruneRateLimits } from './rateLimit';
@@ -94,7 +94,7 @@ async function route(request: Request, env: Env, waitUntil: (promise: Promise<un
   if (method === 'PUT' && pathname === '/v1/me') {
     const body = await readJson(request);
     const fullName = requireText(body.full_name, 'full_name', 100);
-    const phone = requireText(body.phone, 'phone', 20);
+    const phone = phoneText(body.phone);
     const email = optionalText(body.email, 'email', 200);
     // Older app builds do not send gender: keep what is stored.
     const genderSent = Object.prototype.hasOwnProperty.call(body, 'gender');

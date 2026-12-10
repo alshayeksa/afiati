@@ -52,4 +52,9 @@ export function optionalText(value: unknown, field: string, maxLength: number): 
   return requireText(value, field, maxLength);
 }
 
+/** The phone number is optional: missing or empty is stored as ''. */
+export function phoneText(value: unknown): string {
+  return optionalText(typeof value === 'string' ? value.trim() : value, 'phone', 20) ?? '';
+}
+
 export const nowIso = () => new Date().toISOString();
