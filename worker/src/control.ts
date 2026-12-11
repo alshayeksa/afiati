@@ -15,7 +15,7 @@ export type PlatformRule = { enabled: boolean; build: number; enforce: boolean; 
 export type Settings = { serviceOn: boolean; ios: PlatformRule; android: PlatformRule; apiUrl: string };
 
 const DEFAULT_URLS = {
-  ios: 'https://testflight.apple.com/',
+  ios: 'https://apps.apple.com/app/id6840136863',
   android: '',
 };
 

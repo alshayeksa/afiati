@@ -570,3 +570,10 @@ Manual entry is currently faster and more reliable for the target flow.
 - Worker deployed (version 8892783e). On production: a name-only account was registered, read back with an empty phone and no gender, then deleted.
 - Build 26 uploaded to TestFlight (run 48445699939). Not yet tried on a real iPhone.
 - Build 26 attached to version 2.0 (run 48449184480); text, screenshots and review notes uploaded again (run 48449282392). Read back: version 2.0 in "Prepare for Submission" with build 26. Resubmitting is left for the owner.
+
+## 2026-12-11 - Afiati is on the App Store; website link and forced update
+
+- Version 2.0 (build 26) was approved but not visible: no countries were chosen in App Store Connect. The owner set availability (175 countries; the 27 EU countries wait for the trader status declaration). `store/asc_upload.py inspect` now also shows release settings, countries and price.
+- Website (Arabic and English): the home page links to the App Store (`APP_STORE_URL` in `site/build.mjs`); Google Play still says "coming soon". The pages' date is 10 December 2026.
+- Forced update for iPhone: on, minimum build 26, link to the App Store, without server refusal (set directly in D1, `app_settings.control`). The default iPhone link in `worker/src/control.ts` is the App Store instead of TestFlight. Android is unchanged (off).
+- Verified live: `/v1/app-config` returns `min_build` 26 with the App Store link; both home pages show the App Store button; the store page opens in SA, AE and US. Worker version e32f102d.

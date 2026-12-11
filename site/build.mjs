@@ -14,9 +14,9 @@ const SITE = "https://afiati.alshaye.ai";
 const CONTACT_EMAIL = "support@alshaye.ai";
 const DEV_SITE = "https://alshaye.ai";
 // Store links: leave empty until the app is published there ("coming soon" is shown instead)
-const APP_STORE_URL = "";
+const APP_STORE_URL = "https://apps.apple.com/app/id6840136863";
 const PLAY_URL = "";
-const UPDATED = { ar: "28 نوفمبر 2026", en: "November 28, 2026" };
+const UPDATED = { ar: "10 ديسمبر 2026", en: "December 10, 2026" };
 
 const paths = {
   ar: { home: "/", privacy: "/privacy/", support: "/support/", terms: "/terms/", delete: "/delete-account/" },
