@@ -14,7 +14,8 @@ const SITE = "https://afiati.alshaye.ai";
 const CONTACT_EMAIL = "support@alshaye.ai";
 const DEV_SITE = "https://alshaye.ai";
 // Store links: leave empty until the app is published there ("coming soon" is shown instead)
-const APP_STORE_URL = "https://apps.apple.com/app/id6840136863";
+// Arabic page: the Saudi store in Arabic. English page: the visitor's own store.
+const APP_STORE_URL = { ar: "https://apps.apple.com/sa/app/id6840136863?l=ar", en: "https://apps.apple.com/app/id6840136863" };
 const PLAY_URL = "";
 const UPDATED = { ar: "10 ديسمبر 2026", en: "December 10, 2026" };
 
@@ -555,7 +556,7 @@ const phone = (lang, shot, alt, eager = false) =>
 
 function homePage(lang) {
   const t = home[lang];
-  const apple = APP_STORE_URL ? `<a class="store" href="${APP_STORE_URL}">${t.appStore}</a>` : `<span class="soon">${t.soonApple} <small>${t.soon}</small></span>`;
+  const apple = APP_STORE_URL[lang] ? `<a class="store" href="${APP_STORE_URL[lang]}">${t.appStore}</a>` : `<span class="soon">${t.soonApple} <small>${t.soon}</small></span>`;
   const play = PLAY_URL ? `<a class="store" href="${PLAY_URL}">${t.play}</a>` : `<span class="soon">${t.soonPlay} <small>${t.soon}</small></span>`;
   const body = `<main id="content">
   <section class="hero">
