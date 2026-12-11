@@ -103,7 +103,46 @@ def inspect():
             sets = call("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets", params={"include": "appScreenshots", "limit": 50})
             counts = {s["attributes"]["screenshotDisplayType"]: len(s["relationships"]["appScreenshots"]["data"]) for s in sets["data"]}
             print(f"  {l['locale']}: description {len(l.get('description') or '')} chars, keywords {len(l.get('keywords') or '')} chars, screenshots {counts}")
+    availability(app, versions)
     return app, info, info_locs, versions
+
+
+def availability(app, versions):
+    """Read only: release settings, countries and price. Explains an approved app that is not in the store."""
+    root = API.rsplit("/v1", 1)[0]
+    for v in versions:
+        va = v["attributes"]
+        print(f"release {va['versionString']}: type={va.get('releaseType')} earliest={va.get('earliestReleaseDate')} created={va.get('createdDate')}")
+    r = SESSION.get(f"{API}/apps/{app['id']}/appAvailabilityV2", timeout=60)
+    if r.status_code != 200:
+        print("availability: not set", r.status_code, r.text[:200])
+    else:
+        data = r.json()["data"]
+        print("availability: new territories =", data["attributes"].get("availableInNewTerritories"))
+        rows, url = [], f"{root}/v2/appAvailabilities/{data['id']}/territoryAvailabilities?limit=200"
+        while url:
+            page = SESSION.get(url, timeout=60)
+            if page.status_code != 200:
+                print("territories:", page.status_code, page.text[:200])
+                break
+            page = page.json()
+            rows += page["data"]
+            url = page.get("links", {}).get("next")
+        on = [t for t in rows if t["attributes"].get("available")]
+        print(f"territories: {len(on)} available of {len(rows)}")
+        statuses = {}
+        for t in rows:
+            for status in t["attributes"].get("contentStatuses") or ["-"]:
+                statuses[status] = statuses.get(status, 0) + 1
+        print("content statuses:", statuses)
+        for t in rows[:3]:
+            print("  sample:", t["attributes"])
+    r = SESSION.get(f"{API}/apps/{app['id']}/appPriceSchedule", params={"include": "manualPrices,baseTerritory"}, timeout=60)
+    if r.status_code != 200:
+        print("price: not set", r.status_code, r.text[:200])
+    else:
+        body = r.json()
+        print("price: base territory =", ((body["data"].get("relationships") or {}).get("baseTerritory") or {}).get("data"), "| manual prices =", len([i for i in body.get("included", []) if i["type"] == "appPrices"]))
 
 
 def upload_screenshot(set_id, path: Path):
