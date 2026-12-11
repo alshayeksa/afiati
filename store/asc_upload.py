@@ -115,7 +115,9 @@ def availability(app, versions):
         print(f"release {va['versionString']}: type={va.get('releaseType')} earliest={va.get('earliestReleaseDate')} created={va.get('createdDate')}")
     r = SESSION.get(f"{API}/apps/{app['id']}/appAvailabilityV2", timeout=60)
     if r.status_code != 200:
-        print("availability: not set", r.status_code, r.text[:200])
+        print("availability: not set", r.status_code, " ".join(r.text.split())[:500])
+        old = SESSION.get(f"{API}/apps/{app['id']}/availableTerritories", params={"limit": 200}, timeout=60)
+        print("available territories (old list):", old.status_code, len(old.json().get("data", [])) if old.status_code == 200 else " ".join(old.text.split())[:300])
     else:
         data = r.json()["data"]
         print("availability: new territories =", data["attributes"].get("availableInNewTerritories"))
